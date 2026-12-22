@@ -29,7 +29,7 @@ LABEL org.opencontainers.image.title="fanbridge" \
 COPY container/requirements.txt ./requirements.txt
 # pip is removed afterwards: the app never installs packages at run time, and the
 # libraries bundled inside pip are otherwise reported by the image scan.
-RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirements.txt \
+RUN python -m pip install --no-cache-dir --disable-pip-version-check --only-binary=PyYAML -r requirements.txt \
  && python -m pip uninstall -y --disable-pip-version-check pip
 
 # Runtime allowlist: do not replace this with `COPY container/ /app/`.  Local
