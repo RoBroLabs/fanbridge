@@ -39,7 +39,7 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Check out the release tag
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           ref: ${{ env.REF_NAME }}
@@ -64,7 +64,7 @@ jobs:
           printf 'BODY_FILE=RELEASE_SECTION.md\n' >> "$GITHUB_OUTPUT"
 
       - name: Create or update GitHub release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ env.REF_NAME }}
           name: ${{ env.REF_NAME }}

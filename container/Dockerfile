@@ -1,6 +1,6 @@
 ## Build the browser assets from the committed lockfile.  Generated files in
 ## container/static/dist are intentionally not trusted as release inputs.
-FROM node:22-bookworm-slim@sha256:53ada149d435c38b14476cb57e4a7da73c15595aba79bd6971b547ceb6d018bf AS frontend-build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS frontend-build
 
 WORKDIR /build
 COPY frontend/package.json frontend/package-lock.json ./frontend/
@@ -13,7 +13,7 @@ RUN mkdir -p container/templates \
 
 
 ## FanBridge runtime image
-FROM python:3.12-slim@sha256:423ed6ab25b1921a477529254bfeeabf5855151dc2c3141699a1bfc852199fbf
+FROM python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates tzdata picotool \
