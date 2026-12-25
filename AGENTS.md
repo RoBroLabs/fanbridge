@@ -15,7 +15,7 @@ A Dockerised Unraid service that reads disk temperatures and drives external PWM
 - Test: `python -m pytest -q`
 - Lint and audit: `flake8 container/ --count --select=E9,F63,F7,F82 --show-source --statistics`, `bandit -q -ll -r container`, `python -m pip_audit -r container/requirements.txt`
 - Frontend (in `frontend/`, Node 26): `npm ci --ignore-scripts && npm run build`. Commit the regenerated `container/static/dist` and `container/templates/index.html`; CI fails if they differ.
-- Firmware (in `fanbridge-link/rp2040/`): `pio run`
+- Firmware (in `fanbridge-link/rp2040/`): `python -m pip install platformio==6.1.19`, then `pio run`
 - Image: `docker build -f container/Dockerfile .`
 
 ## Branches and releases
@@ -28,5 +28,5 @@ A Dockerised Unraid service that reads disk temperatures and drives external PWM
 ## Stricter rules
 
 - FanBridge controls physical cooling. Keep the fail-safe behaviour (full speed on missing or stale data, and on lease or watchdog failure).
-- Never tag a firmware release or set `DIY_FIRMWARE_HIL_APPROVED_VERSION` without Robin's word that the hardware tests in `fanbridge-link/README.md` passed.
+- Never tag a firmware release or set `DIY_FIRMWARE_HIL_APPROVED_VERSION` without Robin's word that the [DIY hardware release tests](https://github.com/RoBroLabs/fanbridge/blob/d5081356ade68bc1a60c482f1cfcbe1a6e9f51c0/fanbridge-link/README.md#diy-hardware-release-test) passed.
 - Say plainly whether a change was tested on real hardware or only simulated.
