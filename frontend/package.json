@@ -9,9 +9,9 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   },
   "dependencies": {
-    "chart.js": "^4.5.1"
+    "chart.js": "^4.6.4"
   }
 }
